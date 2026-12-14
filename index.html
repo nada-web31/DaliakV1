@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3a75">
+<meta name="author" content="Dina Elqadry">
+<title>دليلك — نظام ذكي للتأكد من صحة الفواتير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<link rel="stylesheet" href="style.css?v=20261214a">
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="logo" href="#top">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/>
+<path d="M8.5 12.2l2.5 2.5 4.5-5"/>
+</svg>
+دليلك
+</a>
+<nav aria-label="التنقل">
+<a href="#verify">تحقق الآن</a>
+<a href="#forensics">كشف التزييف</a>
+<a href="#notary">البصمة الرقمية</a>
+<a href="#companies">تسجيل الشركات</a>
+<a href="#types">الفواتير المدعومة</a>
+<a href="#how">كيف يعمل</a>
+</nav>
+<div class="tools"><button type="button" id="langBtn">EN</button><button type="button" id="themeBtn" aria-label="الوضع الداكن">🌙</button><a class="nav-login" id="navAccount" href="#account">تسجيل الدخول</a></div>
+</div>
+</header>
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<div>
+<p class="tag">نظام ذكي للتأكد من صحة الفواتير</p>
+<h1>كل فاتورة،<br><span>دليلها معها.</span></h1>
+<p class="lead">لا تدفع ولا تعتمد على الشكل وحده. قارن رقم الفاتورة والمبلغ والتاريخ بالسجل، واعرف بالضبط ما تطابق وما اختلف.</p>
+<div class="cta"><a class="btn btn-amber btn-fit" href="#verify">تحقق من فاتورة</a><a class="btn btn-line" href="#scan">امسح رمز QR</a></div>
+<ul class="features"><li><b>دقيق</b>مقارنة حقلًا بحقل</li><li><b>واضح</b>سبب كل نتيجة أمامك</li><li><b>يقِظ</b>مؤشرات لتعديل الصور</li></ul>
+<div class="dev-sig">تصميم وتطوير: دينا القادري</div>
+</div>
+<div class="stage" role="img" aria-label="مثال توضيحي لفاتورة تم التحقق منها">
+<div class="paper"><b>فاتورة (مثال)</b><small>INV-2026-004821</small><p>الجهة المُصدِرة<strong>شركة النور للتجارة</strong></p><i></i><i></i><i></i><p>الإجمالي<strong>12,450.00 ج.م</strong></p><p>التاريخ<strong>13 / 12 / 2026</strong></p><em>✓ تم التحقق</em></div>
+<div class="badge b1"><i>✓</i><span><b>رقم الفاتورة</b><small>موجود بالسجل</small></span></div>
+<div class="badge b2"><i>✓</i><span><b>المبلغ</b><small>يطابق السجل</small></span></div>
+<div class="badge b3"><i>✓</i><span><b>التاريخ</b><small>يطابق السجل</small></span></div>
+</div>
+</div>
+</div>
+<section id="verify">
+<div class="wrap">
+<h2>ثلاث طرق للتحقق</h2>
+<p class="sub">اختر الطريقة الأنسب لك، والنتيجة واحدة.</p>
+<div class="methods">
+<button type="button" class="method" data-method="upload" aria-pressed="false"><i aria-hidden="true">📄</i><b>رفع فاتورة</b><span>ارفع صورة الفاتورة أو الإيصال لقراءة بياناتها ومراجعتها.</span><u>جرّب الآن</u></button>
+<button type="button" class="method" data-method="qr" aria-pressed="false"><i aria-hidden="true">📷</i><b>مسح رمز QR</b><span>استخدم الكاميرا أو صورة محفوظة لقراءة رمز الفاتورة ومقارنته بالسجل.</span><u>جرّب الآن</u></button>
+<button type="button" class="method" data-method="manual" aria-pressed="false"><i aria-hidden="true">⌨️</i><b>إدخال يدوي</b><span>اكتب بيانات الفاتورة بنفسك لفحصها فورًا.</span><u>جرّب الآن</u></button>
+</div>
+<div class="two">
+<div class="card" id="uploadCard">
+<h3>رفع فاتورة</h3>
+<p class="fine">صورة JPG أو PNG واضحة. راجع البيانات بعد القراءة.</p>
+<div class="upload">
+<input class="sr" type="file" id="img" accept="image/*">
+<label class="btn btn-dark" for="img">قراءة الإيصال من صورة</label>
+<p class="out" id="imgOut" role="status" aria-live="polite"></p>
+</div>
+</div>
+<div class="card scan" id="scan">
+<span class="pill hot">مسح QR</span>
+<div class="scanbox">
+<svg viewBox="0 0 220 220" fill="none" role="img" aria-label="إطار مسح كود QR">
+<g stroke="#0b3a75" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M16 64V28a12 12 0 0112-12h36"/>
+<path d="M156 16h36a12 12 0 0112 12v36"/>
+<path d="M204 156v36a12 12 0 01-12 12h-36"/>
+<path d="M64 204H28a12 12 0 01-12-12v-36"/>
+</g>
+<g fill="#0b3a75">
+<rect x="64" y="64" width="30" height="30" rx="4"/>
+<rect x="126" y="64" width="30" height="30" rx="4"/>
+<rect x="64" y="126" width="30" height="30" rx="4"/>
+<rect x="112" y="112" width="14" height="14"/>
+<rect x="138" y="138" width="18" height="18"/>
+<rect x="104" y="140" width="10" height="16"/>
+</g>
+<rect x="34" y="106" width="152" height="6" rx="3" fill="#38bdf8"/>
+</svg>
+</div>
+<h3>مسح كود QR</h3>
+<p>وجّه الكاميرا إلى كود QR، أو اختر صورة محفوظة على جهازك.</p>
+<div class="camera-actions">
+<button class="btn btn-dark" type="button" id="startQrCamera">ابدأ المسح بالكاميرا</button>
+<div class="upload">
+<input class="sr" type="file" id="scanInput" accept="image/*">
+<label class="btn btn-line-dark" for="scanInput">أو اختر صورة QR</label>
+</div>
+</div>
+<div class="camera-panel" id="qrCameraPanel" hidden>
+<div class="camera-view">
+<video id="qrVideo" autoplay playsinline muted aria-label="عرض الكاميرا لمسح كود QR"></video>
+<div class="scan-frame" aria-hidden="true"><span></span></div>
+</div>
+<button class="btn btn-light" type="button" id="stopQrCamera">إيقاف الكاميرا</button>
+</div>
+<p class="out" id="scanOut" role="status" aria-live="polite"></p>
+</div>
+<form class="card" id="manual" novalidate>
+<span class="pill">إدخال يدوي</span>
+<h3>أدخل بيانات الفاتورة</h3>
+<div class="field">
+<label for="t">نوع الفاتورة</label>
+<select id="t" name="type">
+<option value="فاتورة شركة">فاتورة شركة</option>
+<option value="فوري">فوري</option>
+<option value="إنستاباي">إنستاباي</option>
+<option value="فودافون كاش">فودافون كاش</option>
+<option value="مرافق (كهرباء، مياه، غاز)">مرافق (كهرباء، مياه، غاز)</option>
+<option value="اتصالات وإنترنت">اتصالات وإنترنت</option>
+<option value="نوع آخر">نوع آخر</option>
+</select>
+</div>
+<div class="field">
+<label for="n">رقم الفاتورة أو العملية</label>
+<input id="n" name="number" type="text" autocomplete="off" required>
+</div>
+<div class="pair">
+<div class="field">
+<label for="a">المبلغ الإجمالي</label>
+<input id="a" name="amount" type="text" inputmode="decimal" autocomplete="off" required>
+</div>
+<div class="field">
+<label for="d">التاريخ</label>
+<input id="d" name="date" type="date" required>
+</div>
+</div>
+<button type="submit" class="btn btn-amber">تحقق</button>
+</form>
+<div class="card result"><div class="out" id="formOut" role="status" aria-live="polite"><strong>نتيجة التحقق تظهر هنا</strong><p>أدخل البيانات المطبوعة على الفاتورة ثم اضغط «تحقق».</p></div></div>
+</div>
+</div>
+</section>
+<section id="forensics">
+<div class="wrap">
+<h2>كشف التزييف الرقمي</h2>
+<p class="sub">يفحص ضغط الصورة والإضاءة ونمط البكسلات. النتيجة مؤشرات أولية ولا تثبت التزوير وحدها.</p>
+<div class="two">
+<div class="card">
+<span class="pill hot">فحص المستند</span>
+<h3>فاتورة، عقد، شيك أو إيصال</h3>
+<div class="upload">
+<input class="sr" type="file" id="fxIn" accept="image/*">
+<label class="btn btn-dark" for="fxIn">اختر صورة للفحص</label>
+</div>
+<div class="upload ai-upload">
+<input class="sr" type="file" id="aiFxIn" accept="image/png,image/jpeg,image/webp">
+<label class="btn btn-line-dark" for="aiFxIn">تحليل الصورة بالذكاء الاصطناعي المحلي</label>
+</div>
+<canvas class="ela" id="fxCv" width="400" height="220" hidden aria-label="خريطة آثار التعديل"></canvas>
+<div class="out" id="fxOut" role="status" aria-live="polite"></div>
+<div class="out" id="aiFxOut" role="status" aria-live="polite"></div>
+</div>
+<div class="card">
+<span class="pill">وضع المندوب</span>
+<h3>صوّر التحويل أو الشيك من الشارع</h3>
+<p class="fine">لو العميل بيعرض إيصال على موبايل تاني، التصوير بالكاميرا بيكشف تفاوت الإضاءة والانعكاس ونمط شبكة البكسل (moiré).</p>
+<div class="camera-actions">
+<button class="btn btn-amber" type="button" id="startFxCamera">افتح الكاميرا والتقط صورة</button>
+<div class="upload">
+<input class="sr" type="file" id="fxCam" accept="image/*" capture="environment">
+<label class="btn btn-line-dark" for="fxCam">أو اختر صورة جاهزة</label>
+</div>
+</div>
+<div class="camera-panel" id="fxCameraPanel" hidden>
+<video id="fxVideo" autoplay playsinline muted aria-label="عرض الكاميرا لتصوير المستند"></video>
+<div class="camera-buttons">
+<button class="btn btn-dark" type="button" id="captureFxFrame">التقط الصورة وافحصها</button>
+<button class="btn btn-light" type="button" id="stopFxCamera">إيقاف الكاميرا</button>
+</div>
+</div>
+<canvas class="ela" id="camCv" hidden aria-label="خريطة آثار التعديل للصورة الملتقطة"></canvas>
+<div class="out" id="camOut" role="status" aria-live="polite"></div>
+</div>
+</div>
+<p class="fine forensics-note">النتيجة احتماليات؛ الصورة المشبوهة تحتاج مراجعة يدويًا قبل الحكم عليها.</p>
+</div>
+</section>
+<section class="types" id="notary">
+<div class="wrap">
+<h2>البصمة الرقمية للمستند</h2>
+<p class="sub">سجّل الفاتورة الأصلية مرة واحدة، وأي تعديل بعدها حتى بقرش يغيّر البصمة ويُرفض المستند.</p>
+<div class="card">
+<div class="upload">
+<input class="sr" type="file" id="ntIn" accept="image/*,application/pdf">
+<label class="btn btn-dark" for="ntIn">اختر ملف المستند</label>
+<p class="out" id="ntName"></p>
+</div>
+<div class="pair">
+<div class="field"><label for="ntD">التاريخ</label><input id="ntD" type="date"></div>
+<div class="field"><label for="ntN">رقم الفاتورة</label><input id="ntN" type="text" autocomplete="off"></div>
+<div class="field"><label for="ntA">المبلغ الإجمالي</label><input id="ntA" type="text" inputmode="decimal" autocomplete="off"></div>
+</div>
+<div class="btns">
+<button type="button" class="btn btn-amber" id="ntReg">سجّل البصمة</button>
+<button type="button" class="btn btn-dark" id="ntChk">تحقق من مستند</button>
+</div>
+<div class="out" id="ntOut" role="status" aria-live="polite"></div>
+<p class="fine mono" id="ntChain"></p>
+<p class="fine">يحفظ الخادم سجلًا في ملف JSON على الجهاز، ويُستخدم التخزين المحلي في المتصفح عند تعذّر الاتصال.</p>
+</div>
+</div>
+</section>
+<section id="companies">
+<div class="wrap">
+<h2>تسجيل الشركة للتعاقد</h2>
+<p class="sub">سجّل بيانات شركتك لبدء عملية التعاقد ومراجعة خطة الاستخدام والتكامل.</p>
+<form class="card company-card" id="companyForm" novalidate>
+<div class="pair">
+<div class="field"><label for="companyName">اسم الشركة</label><input id="companyName" type="text" autocomplete="organization" required></div>
+<div class="field"><label for="companyType">نوع النشاط</label><input id="companyType" type="text" autocomplete="organization-title"></div>
+</div>
+<div class="pair">
+<div class="field"><label for="companyEmail">البريد الإلكتروني</label><input id="companyEmail" type="email" autocomplete="email" required></div>
+<div class="field"><label for="companyPhone">رقم التواصل</label><input id="companyPhone" type="tel" autocomplete="tel"></div>
+</div>
+<div class="field"><label for="companyWebsite">الموقع الإلكتروني</label><input id="companyWebsite" type="url" placeholder="https://example.com"></div>
+<button type="submit" class="btn btn-amber">سجّل بيانات الشركة</button>
+<div class="out" id="companyOut" role="status" aria-live="polite"></div>
+</form>
+<div class="card ai-generator">
+<span class="pill hot">مولد فواتير تجريبي</span>
+<h3>أنشئ مسودة بمساعدة الذكاء الاصطناعي المحلي</h3>
+<p class="fine">توليد مسودة تجريبية فقط؛ لا تُستخدم كشعار أو فاتورة رسمية.</p>
+<button type="button" class="btn btn-dark" id="generateInvoice">أنشئ مسودة فاتورة</button>
+<pre class="out" id="generatedInvoice" role="status" aria-live="polite"></pre>
+</div>
+</div>
+</section>
+<section class="types" id="types">
+<div class="wrap">
+<h2>يدعم تسجيل أنواع متعددة من الفواتير</h2>
+<p class="sub">مثل فواتير الشركات وإيصالات الدفع الإلكتروني؛ والتحقق يتم بمقارنة البيانات مع السجل التجريبي.</p>
+<div class="chips">
+<span>فاتورة شركة</span>
+<span>فوري</span>
+<span>إنستاباي</span>
+<span>فودافون كاش</span>
+<span>الكهرباء والمياه والغاز</span>
+<span>الاتصالات والإنترنت</span>
+<span class="more">وغيرها</span>
+</div>
+</div>
+</section>
+<section id="how">
+<div class="wrap">
+<h2>من الشك إلى اليقين في ثلاث خطوات</h2>
+<p class="sub guide-intro">يتيح الموقع التحقق من بيانات الفاتورة عبر QR أو الإدخال اليدوي، وقراءة البيانات من الصور، وفحص مؤشرات التلاعب، وتسجيل بصمة رقمية للمستند.</p>
+<ol class="stairs">
+<li><em>١</em><h3>أدخل</h3><p>اكتب بيانات الفاتورة، أو امسح رمز QR، أو اقرأها من صورة الإيصال ثم راجعها.</p></li>
+<li><em>٢</em><h3>قارن</h3><p>يقارن دليلك رقم الفاتورة والمبلغ والتاريخ بالسجل المتاح.</p></li>
+<li><em>٣</em><h3>اعرف النتيجة</h3><p>الأخضر مطابق، والأصفر يحتاج مراجعة، والأحمر يعني وجود اختلاف.</p></li>
+</ol>
+<p class="fine">تشغيل الكاميرا يتطلب HTTPS أو localhost والسماح للمتصفح باستخدامها.</p>
+</div>
+</section>
+<section id="account">
+<div class="wrap narrow">
+<div class="card" id="authBox">
+<h2>أهلاً بك في دليلك</h2>
+<p class="sub">سجّل الدخول لعرض بيانات حسابك.</p>
+<div class="tabs"><button type="button" class="tab on" data-mode="login">تسجيل الدخول</button><button type="button" class="tab" data-mode="register">إنشاء حساب</button></div>
+<form id="authForm">
+<div class="field reg" hidden><label for="acName">الاسم</label><input id="acName" autocomplete="name"></div>
+<div class="field reg" hidden><label for="acPhone">رقم الموبايل</label><input id="acPhone" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="acEmail">البريد الإلكتروني</label><input id="acEmail" type="email" autocomplete="email" required></div>
+<div class="field"><label for="acPass">كلمة المرور (8 أحرف على الأقل)</label><input id="acPass" type="password" minlength="8" autocomplete="current-password" required></div>
+<button class="btn btn-amber" type="submit" id="acSubmit">تسجيل الدخول</button>
+<div class="out" id="acOut" role="status"></div>
+</form>
+</div>
+<div class="card" id="profileBox" hidden>
+<h3>بيانات الحساب</h3>
+<dl id="profileList"></dl>
+<button class="btn btn-line-dark" type="button" id="acLogout">تسجيل الخروج</button>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<b>دليلك</b>
+<span>نظام ذكي للتأكد من صحة الفواتير</span>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="script.js?v=20261214a"></script>
+<script src="account.js?v=20261214a"></script>
+<script src="ui.js?v=20261214a"></script>
+</body>
+</html>
